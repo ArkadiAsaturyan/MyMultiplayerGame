@@ -22,15 +22,15 @@ namespace LagCompensation
             if (stream.IsWriting)
             {
                 stream.SendNext(rigidbody.position);
-                stream.SendNext(rigidbody.velocity);
+                stream.SendNext(rigidbody.linearVelocity);
             }
             else
             {
                 _networkPosition = (Vector2)stream.ReceiveNext();
-                rigidbody.velocity = (Vector2)stream.ReceiveNext();
+                rigidbody.linearVelocity = (Vector2)stream.ReceiveNext();
 
                 float lag = Mathf.Abs((float)(PhotonNetwork.Time - info.SentServerTime));
-                _networkPosition += rigidbody.velocity * lag;
+                _networkPosition += rigidbody.linearVelocity * lag;
             }
         }
 
